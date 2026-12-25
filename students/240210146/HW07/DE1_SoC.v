@@ -5,11 +5,13 @@ module DE1_SoC(KEY_N,LEDR,HEX0_N);
 
 	wire [9:0] q;
 	wire clk,co,a,b,c,d,e,f,g;
+	
 	reg led1,led2;
 	reg [1:0] por;
 
 	initial begin led1=0; led2=0; por=2'b11; 
 end
+	
 	always @(posedge clk) por <= {por[0],1'b0};
 	always #500000000 led1 = ~led1;
 	always #250000000 led2 = ~led2;
